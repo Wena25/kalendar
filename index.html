@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2015 Calendar - Websysl Matrix Style</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Times New Roman', Times, serif;
+      color: white;
+      overflow-x: hidden;
+      background: black;
+    }
+
+   
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px;
+      font-size: 36px;
+      text-shadow: 2px 2px 10px purple;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .month {
+      background: rgba(75, 0, 130, 0.8);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 15px purple;
+    }
+
+    .month h2 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      color: #ffccff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: white;
+    }
+
+    th, td {
+      padding: 5px;
+      text-align: center;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    td {
+      border-radius: 5px;
+    }
+
+    
+    .holiday {
+      background: rgb(170, 60, 60);
+      cursor: pointer;
+      color: rgb(87, 6, 102);
+      font-weight: bold;
+    }
+
+    
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgb(25, 1, 48);
+      border: 2px solid purple;
+      border-radius: 10px;
+      padding: 20px;
+      color: white;
+      z-index: 1000;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 20px purple;
+    }
+
+    .popup img {
+      max-width: 100%;
+      margin-top: 10px;
+    }
+
+    .popup button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      background: purple;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <h1>2015 Calendar</h1>
+  <div class="calendar">
+  
+    <div class="month">
+      <h2>January 2015</h2>
+      <table>
+        <thead>
+         <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td></td><td class="holiday" onclick="showPopup('ny')">1<td>2</td><td>3</td></tr>
+          <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+          <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+          <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+          <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="month">
+      <h2>February 2015</h2>
+      <table>
+        <thead>
+          <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+          <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+          <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+          <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="month">
+      <h2>March 2015</h2>
+      <table>
+        <thead>
+         <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+          <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+          <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+          <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+          <tr><td>29</td><td>30</td><td>31</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="month">
+      <h2>April 2015</h2>
+      <table>
+        <thead>
+          <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td><td></td><td>1</td><td class="holiday" onclick="showPopup('maundy')">2</td><td class="holiday" onclick="showPopup('good')">3</td><td class="holiday" onclick="showPopup('black')">4</td></tr>
+          <tr><td>5</td><td>6</td><td>7</td><td>8</td><td class="holiday" onclick="showPopup('valor')">9</td><td>10</td><td>11</td></tr>
+          <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+          <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+          <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="month">
+      <h2>May 2015</h2>
+      <table>
+        <thead>
+         <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td><td></td><td class="holiday" onclick="showPopup('labor')">1</td><td>2</td></tr>
+          <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+          <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+          <tr><td>10</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+          <tr><td>31</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+
+   <div class="month">
+  <h2>June 2015</h2>
+  <table>
+    <thead>
+     <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+      <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td class="holiday" onclick="showPopup('independence')">12</td><td>13</td></tr>
+      <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+      <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+      <tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+  <div class="month">
+  <h2>July 2015</h2>
+  <table>
+    <thead>
+     <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+      <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+      <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+      <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+      <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+   <div class="month">
+  <h2>August 2015</h2>
+  <table>
+    <thead>
+      <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+      <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+      <tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+      <tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td class="holiday" onclick="showPopup('ninoy')">21</td><td>22</td></tr>
+      <tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+      <tr><td>30</td><td class="holiday" onclick="showPopup('heroes')">31</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+    <div class="month">
+      <h2>September 2015</h2>
+     <table>
+ 
+  <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+  <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+  <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+  <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+  <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+  <tr><td>27</td><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td></tr>
+</table>
+    </div>
+
+    <div class="month">
+  <h2>October 2015</h2>
+  <table>
+    <thead>
+      <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+      <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+      <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td>
+          <td class="holiday" onclick="showPopup('halloween')">31</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+          <div class="month">
+      <h2>November 2015</h2>
+      <table>
+
+  <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+  <tr><td class="holiday" onclick="showPopup('all')">1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+  <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+  <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+  <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+  <tr><td>29</td><td class="holiday" onclick="showPopup('bonifacio')">30</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+    </div>
+
+      <div class="month">
+      <h2>December 2015</h2>
+     <table>
+
+  <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+  <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+  <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+  <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+  <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td class="holiday" onclick="showPopup('christmas')">25</td><td>26</td></tr>
+  <tr><td>27</td><td>28</td><td>29</td><td class="holiday" onclick="showPopup('rizal')">30</td><td>31</td><td></td><td></td></tr>
+</table>
+
+    </div>
+
+  
+  <div id="ny" class="popup">
+    <h3>NEW YEAR'S DAY, (Jan 1, 2015)</h3>
+    <p>Celebration of the first day of the year.</p>
+    <img src="https://img.freepik.com/free-photo/new-year-greeting-artwork_23-2151898894.jpg?semt=ais_incoming&w=740&q=80" alt="New Year">
+    <button onclick="closePopup('ny')">Close</button>
+  </div>
+
+   <div id="maundy" class="popup">
+    <h3>MAUNDY THURSDAY, (April 2, 2015)</h3>
+    <p>Celebration of Maundy Thursday.</p>
+    <img src="https://assets.thehansindia.com/h-upload/2024/03/28/1434371-maundry.jpg" alt="Maundy Thursday">
+    <button onclick="closePopup('maundy')">Close</button>
+    </div>
+
+    <div id="good" class="popup">
+    <h3>GOOD FRIDAY, (April 3, 2015)</h3>
+    <p>Celebration of Good Friday.</p>
+    <img src="https://img.etimg.com/thumb/msid-120376929,width-480,height-360,imgsize-27262,resizemode-75/what-is-good-friday.jpg" alt="Good Friday">
+    <button onclick="closePopup('good')">Close</button>
+    </div>
+
+     <div id="black" class="popup">
+    <h3>BLACK SATURDAY, (April 4, 2015)</h3>
+    <p>Celebration of Black Saturday. </p>
+    <img src="https://ucu.edu.ph/application/files/8817/1193/8639/blacksat.jpg" alt="Black Saturday">
+    <button onclick="closePopup('black')">Close</button>
+    </div>
+
+    
+     <div id="valor" class="popup">
+    <h3>DAY OF VALOR, (April 9, 2015)</h3>
+    <p>Celebration of Day of Valor.</p>
+    <img src="https://www.shutterstock.com/image-vector/araw-ng-kagitingan-greeting-card-600nw-2602499877.jpg" alt="valor">
+    <button onclick="closePopup('valor')">Close</button>
+    </div>
+
+     <div id="labor" class="popup">
+    <h3>LABOR DAY, (April 4, 2015)</h3>
+    <p>Celebration of Labor Day. </p>
+    <img src="https://www.shutterstock.com/image-vector/happy-labor-day-various-occupations-260nw-1803668476.jpg" alt="labor dayr">
+    <button onclick="closePopup('labor')">Close</button>
+    </div>
+
+   <div id="independence" class="popup">
+    <h3>INDEPENDENCE DAY, (June 12, 2015)</h3>
+    <p>Celebration of the Independence Day.</p>
+    <img src="https://static.vecteezy.com/system/resources/previews/038/513/012/non_2x/philippines-independence-day-illustration-on-12-june-with-waving-flag-and-ribbon-in-national-holiday-celebration-flat-cartoon-background-vector.jpg" alt="Independence day">
+    <button onclick="closePopup('independence')">Close</button>
+  </div>
+
+   <div id="ninoy" class="popup">
+    <h3>NINOY AQUINO DAY, (August 21, 2015)</h3>
+    <p>Celebration of Ninoy Aquino Day.</p>
+    <img src="https://i0.wp.com/www.filipinoscribe.com/wp-content/uploads/2021/08/August-21-2021-philippine-holiday.jpg?ssl=1" alt="Ninoy Aquino Day">
+    <button onclick="closePopup('ninoy')">Close</button>
+  </div>
+
+
+  <div id="heroes" class="popup">
+    <h3>NATIONAL HEROES DAY, (August 31, 2015)</h3>
+    <p>Celebration of National Heroes Day.</p>
+    <img src="https://eaglepointresort.com.ph/wp-content/uploads/2015/08/maxresdefault.jpg" alt=" Heroes Day">
+    <button onclick="closePopup('heroes')">Close</button>
+  </div>
+
+    <div id="halloween" class="popup">
+    <h3>HALLOWEEN, (October 31, 2015)</h3>
+    <p>Celebration of Halloween Day.</p>
+    <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/happy-halloween-design-template-aa01a67008e04a4ec0ac837b4e865706_screen.jpg?ts=1695794446" alt=" Halloween">
+    <button onclick="closePopup('halloween')">Close</button>
+  </div>
+
+  <div id="all" class="popup">
+    <h3>ALL SAINTS DAY, (November 1, 2015)</h3>
+    <p>Celebration of All Saints Day.</p>
+    <img src="https://www.bvmsisters.org/wp-content/uploads/2020/10/All-Saints-Day.jpg" alt="All Saints Day">
+    <button onclick="closePopup('all')">Close</button>
+  </div>
+
+   <div id="bonifacio" class="popup">
+    <h3>BONIFACIO DAY, (November 30, 2015)</h3>
+    <p>Celebration of Bonifacio Day.</p>
+    <img src="https://mir-s3-cdn-cf.behance.net/projects/404/57e75b108715445.Y3JvcCw0MjY3LDMzMzcsMCwxMDAz.jpg" alt="Bonifacio Day">
+    <button onclick="closePopup('bonifacio')">Close</button>
+  </div>
+  
+     <div id="christmas" class="popup">
+    <h3>CHRISTMAS DAY, (December 25, 2015)</h3>
+    <p>Celebration of Christmas Day. </p>
+    <img src="https://static.vecteezy.com/system/resources/previews/053/723/513/non_2x/merry-christmas-greeting-card-on-sightly-red-background-new-year-greeting-photo.jpg"alt="Christmas">
+    <button onclick="closePopup('christmas')">Close</button>
+    </div>
+
+     <div id="rizal" class="popup">
+    <h3>RIZAL DAY, (December 30, 2015)</h3>
+    <p>Celebration of Rizal Day.</p>
+    <img src="https://i.pinimg.com/736x/b7/47/97/b747970dcd553f108398c2bc9e686bba.jpg" alt="rizal day">
+    <button onclick="closePopup('rizal')">Close</button>
+  </div>
+
+  <script>
+   
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const letters = 'Magdaong'.split('');
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array.from({ length: columns }).fill(1);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#A020F0'; // Purple
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 50);
+
+   
+    function showPopup(id) {
+      document.getElementById(id).style.display = 'block';
+    }
+    function closePopup(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+  </script>
+</body>
+</html>
